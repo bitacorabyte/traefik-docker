@@ -42,6 +42,18 @@ Al desplegar Traefik con acceso al socket de Docker y paneles de control, es vit
 
 ---
 
+## ⚙️ Configuración de Etiquetas (Labels) de Traefik
+
+El servicio de Portainer incluye las siguientes etiquetas (*labels*) de Docker para que Traefik detecte y enrute el tráfico web automáticamente:
+
+* `traefik.enable=true`: Habilita la gestión de este contenedor por parte de Traefik.
+* `traefik.http.routers.portainer.rule=Host(\`portainer.home.arpa\`)`: Define el dominio o subdominio por el cual se accederá al panel de Portainer (en este ejemplo, `portainer.home.arpa`).
+* `traefik.http.routers.portainer.entrypoints=web`: Especifica el punto de entrada (puerto de escucha HTTP) configurado en tu Traefik.
+* `traefik.http.services.portainer.loadbalancer.server.port=9000`: Indica a Traefik que debe redirigir el tráfico hacia el puerto interno del contenedor de Portainer.
+* `traefik.docker.network=traefik`: Fuerza a Traefik a utilizar la red Docker especificada para comunicarse de forma segura con el contenedor.
+
+---
+
 ## ⚙️ Configuración y Funcionamiento de Comandos (*Command*)
 
 Los argumentos definidos en el bloque `command` configuran el comportamiento nativo de Traefik v3:
