@@ -8,13 +8,22 @@ services:
       - "--api.insecure=true"
       - "--api.dashboard=true"
       - "--providers.docker=true"
-#      - "--providers.docker.exposedbydefault=false"
+      - "--providers.file.directory=/etc/traefik/dynamic"
+      - "--providers.file.watch=true"
       - "--entrypoints.web.address=:80"
+    # Para habilitar https con certificado autofirmado
+      - "--entrypoints.websecure.address=:443"
+      - "--entrypoints.websecure.http.tls=true"
     ports:
       - "80:80"
       - "8080:8080"
+    # Para HTTPS
+      - "443:443"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+    # Para HTTPS
+      - ${TRAEFIK_DYNAMIC_DIR}:/etc/traefik/dynamic:ro
+      - ${TRAEFIK_CERTS_DIR}:/certs:ro
     networks:
       - traefik
 

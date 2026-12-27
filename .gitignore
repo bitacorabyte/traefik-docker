@@ -1,7 +1,7 @@
 # Archivos de credenciales locales (¡CRÍTICO!)
 .env
 *.env
-.env.*
+.env.
 
 # Datos persistentes de tus contenedores (No queremos subir gigas de base de datos)
 **/data/
