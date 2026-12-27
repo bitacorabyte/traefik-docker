@@ -1,7 +1,7 @@
 # docker-compose.yml
 services:
   traefik:
-    image: traefik:v3.7
+    image: traefik:v3.8
     container_name: traefik
     restart: unless-stopped
     command:
@@ -15,7 +15,7 @@ services:
       - "--entrypoints.websecure.address=:443"
       - "--entrypoints.websecure.http.tls=true"
     ports:
-      - "80:80"
+      #- "80:80"
       #- "8080:8080"
     # Para HTTPS
       - "443:443"
