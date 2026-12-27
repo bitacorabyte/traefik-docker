@@ -5,7 +5,7 @@ services:
     container_name: traefik
     restart: unless-stopped
     command:
-      - "--api.insecure=true"
+      - "--api.insecure=false"
       - "--api.dashboard=true"
       - "--providers.docker=true"
       - "--providers.file.directory=/etc/traefik/dynamic"
@@ -16,7 +16,7 @@ services:
       - "--entrypoints.websecure.http.tls=true"
     ports:
       - "80:80"
-      - "8080:8080"
+      #- "8080:8080"
     # Para HTTPS
       - "443:443"
     volumes:
@@ -24,6 +24,12 @@ services:
     # Para HTTPS
       - ${TRAEFIK_DYNAMIC_DIR}:/etc/traefik/dynamic:ro
       - ${TRAEFIK_CERTS_DIR}:/certs:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.traefik.rule=Host(`traefik.home.arpa`)"
+      - "traefik.http.routers.traefik.entrypoints=websecure"
+      - "traefik.http.routers.traefik.tls=true"
+      - "traefik.http.routers.traefik.service=api@internal"
     networks:
       - traefik
 
